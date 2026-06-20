@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TroAI — Tìm trọ thông minh</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Tro<span>AI</span></a>
+    <div class="nav-links">
+      <a href="#listings">Tìm phòng</a>
+      <a href="#how">Cách hoạt động</a>
+      <a href="#features">Tính năng</a>
+    </div>
+    <button class="nav-cta" onclick="showToast('Tính năng đăng tin sẽ sớm ra mắt!')">Đăng tin cho thuê</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Nền tảng tìm trọ thế hệ mới</div>
+    <h1>Tìm phòng trọ <em>thông minh</em>, an tâm đặt cọc</h1>
+    <p class="hero-sub">TroAI kết hợp trí tuệ nhân tạo, tour 360° ảo và hợp đồng số để bạn tìm được phòng ưng ý — không cần đi xem nhiều lần, không lo bị lừa.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Tìm phòng ngay</button>
+      <button class="btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Xem demo</button>
+    </div>
+  </div>
+
+  <!-- Search Widget -->
+  <div class="search-widget">
+    <h3>Tìm phòng theo nhu cầu</h3>
+    <div class="field">
+      <label>Khu vực</label>
+      <select id="s-area">
+        <option value="">-- Tất cả khu vực --</option>
+        <option value="Cầu Giấy, Hà Nội">Cầu Giấy, Hà Nội</option>
+        <option value="Đống Đa, Hà Nội">Đống Đa, Hà Nội</option>
+        <option value="Hai Bà Trưng, Hà Nội">Hai Bà Trưng, Hà Nội</option>
+        <option value="Thanh Xuân, Hà Nội">Thanh Xuân, Hà Nội</option>
+        <option value="Bình Thạnh, TP.HCM">Bình Thạnh, TP.HCM</option>
+        <option value="Quận 7, TP.HCM">Quận 7, TP.HCM</option>
+        <option value="Quận 3, TP.HCM">Quận 3, TP.HCM</option>
+        <option value="Linh Trung, TP.HCM">Linh Trung, TP.HCM</option>
+        <option value="Liên Chiểu, Đà Nẵng">Liên Chiểu, Đà Nẵng</option>
+        <option value="Hải Châu, Đà Nẵng">Hải Châu, Đà Nẵng</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Loại phòng</label>
+      <select id="s-type">
+        <option value="">-- Tất cả loại --</option>
+        <option value="don">Phòng trọ đơn</option>
+        <option value="ghep">Phòng ghép</option>
+        <option value="studio">Studio / mini apartment</option>
+        <option value="chungcu">Chung cư mini</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ngân sách (triệu/tháng)</label>
+      <div class="range-row">
+        <input id="s-min" type="number" placeholder="Từ" value="" min="1" max="50">
+        <input id="s-max" type="number" placeholder="Đến" value="" min="1" max="50">
+      </div>
+    </div>
+    <div class="field">
+      <label>Gần nơi làm/học</label>
+      <input id="s-near" type="text" placeholder="VD: ĐH Bách Khoa Hà Nội">
+    </div>
+    <button class="search-btn" onclick="triggerSearch()">🔍 Tìm kiếm bằng AI</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">12,400+</div><div class="stat-label">Phòng đã xác minh</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Ảnh thật, không chỉnh sửa</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Đánh giá trung bình</div></div>
+    <div class="stat"><div class="stat-num">0 đồng</div><div class="stat-label">Phí cho người thuê</div></div>
+  </div>
+</div>
+
+<section class="section" id="listings">
+  <div class="section-header">
+    <div class="section-title" id="listings-title">Phòng nổi bật gần bạn</div>
+    <a class="section-link" onclick="showToast('Đang tải thêm phòng...')">Xem tất cả →</a>
+  </div>
+  <div class="search-results-banner" id="search-banner">
+    <div>
+      <div class="res-info" id="banner-text"></div>
+      <div class="res-tags" id="banner-tags"></div>
+    </div>
+    <button class="btn-clear" onclick="clearSearch()">✕ Xoá bộ lọc</button>
+  </div>
+  <div class="listings-grid" id="listings-grid">
+    <div class="no-results" id="no-results">
+      <div class="no-results-icon">🔍</div>
+      <h3>Không tìm thấy phòng phù hợp</h3>
+      <p>Thử điều chỉnh ngân sách hoặc khu vực để có thêm kết quả</p>
+      <button class="btn-reset" onclick="clearSearch()">Xem tất cả phòng</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-title">Cách TroAI hoạt động</div>
+    <div class="how-sub">Đơn giản. Minh bạch. An toàn từ bước đầu tiên.</div>
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon c1">🔍</div>
+        <div class="step-title">Nhập nhu cầu</div>
+        <div class="step-desc">AI phân tích vị trí làm việc, ngân sách và thói quen của bạn để gợi ý phòng phù hợp nhất. Đồng thời có thể trả lời các câu hỏi liên quan đến việc thuê trọ</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon c2">🎥</div>
+        <div class="step-title">Xem tour 360° ảo</div>
+        <div class="step-desc">Tham quan phòng từ điện thoại trước — không mất thời gian đi xem những phòng không phù hợp.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon c3">📝</div>
+        <div class="step-title">Ký hợp đồng số</div>
+        <div class="step-desc">Hợp đồng minh bạch, toàn bộ chi phí rõ ràng từ đầu. Ký online, lưu vĩnh viễn trên nền tảng.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon c4">🔐</div>
+        <div class="step-title">Đặt cọc qua TroAI</div>
+        <div class="step-desc">Tiền cọc được giữ an toàn bởi TroAI. Chủ nhà nhận tiền chỉ khi bạn đã dọn vào và xác nhận.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-title">Tại sao chọn TroAI?</div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon coral">🤖</div>
+      <div class="feat-title">AI Matching thông minh</div>
+      <div class="feat-desc">Không chỉ lọc theo giá — AI hiểu bạn cần gì: dậy sớm hay dậy muộn, nuôi thú cưng, ở một mình hay ở ghép, cần gần chợ hay gần metro.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon teal">📷</div>
+      <div class="feat-title">Ảnh xác thực 100% thật</div>
+      <div class="feat-desc">Hệ thống AI tự động phát hiện ảnh chỉnh sửa, so sánh với tour 360° thực tế. Nếu phòng sai mô tả — bạn được hoàn cọc đầy đủ.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon blue">🔐</div>
+      <div class="feat-title"> Bảo vệ tiền cọc</div>
+      <div class="feat-desc">Lần đầu tiên tại Việt Nam — tiền cọc được giữ bởi bên thứ ba. Chủ nhà không thể "ôm tiền biến mất", người thuê không lo mất cọc oan.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon amber">⭐</div>
+      <div class="feat-title">Đánh giá xác thực hai chiều</div>
+      <div class="feat-desc">Chỉ người đã thực sự thuê mới được review. Chủ nhà cũng đánh giá người thuê — xây dựng hệ sinh thái uy tín, loại bỏ review ảo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ── CHATBOT ── -->
+<button id="chat-fab" onclick="toggleChat()" title="Hỏi TroAI Assistant">
+  <span id="fab-icon">💬</span>
+  <span class="fab-badge">AI</span>
+</button>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">TroAI Assistant</div>
+      <div class="chat-header-status">Đang hoạt động</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <!-- API Key Banner -->
+  <div class="api-key-banner" id="api-key-banner">
+    <label>🔑 Gemini API Key</label>
+    <div class="api-key-row">
+      <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off">
+      <button id="api-key-save" onclick="saveApiKey()">Lưu</button>
+      <button id="api-key-clear" onclick="clearApiKey()" type="button">Đổi</button>
+    </div>
+    <div class="api-key-ok" id="api-key-ok"></div>
+  </div>
+
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <div class="chat-quick" id="chat-quick">
+    <button class="quick-btn" onclick="sendQuick('Tiền cọc là bao nhiêu tháng?')">💰 Tiền cọc</button>
+    <button class="quick-btn" onclick="sendQuick('Hợp đồng thuê trọ cần những gì?')">📝 Hợp đồng</button>
+    <button class="quick-btn" onclick="sendQuick('Làm sao để tránh bị lừa khi thuê trọ?')">🛡️ Tránh lừa đảo</button>
+    <button class="quick-btn" onclick="sendQuick('Chi phí thuê trọ gồm những khoản nào?')">🧾 Chi phí</button>
+    <button class="quick-btn" onclick="sendQuick('Phòng trọ có những loại nào phù hợp sinh viên?')">🎓 Sinh viên</button>
+  </div>
+
+  <div class="chat-input-row">
+    <textarea id="chat-input" placeholder="Hỏi về thuê trọ, hợp đồng, chi phí..." rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<footer>
+  <p><strong>TroAI</strong> — Sản phẩm mẫu (MVP Prototype) · Phát triển bởi nhóm nghiên cứu thị trường</p>
+  <p style="margin-top:6px">Dữ liệu phòng trọ trong demo này là giả lập để minh họa tính năng</p>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/rooms.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>
